@@ -67,7 +67,7 @@ select{width:100%;height:44px;padding:0 10px;border:1.5px solid #9db0bd;border-r
 <section class="card" id="pop" hidden>
 <div data-pop="find"><label for="find">找建物</label><select id="find"><option value="">選擇建物…</option></select></div>
 <div data-pop="name"><h2>名稱顯示</h2><div class="row"><button data-n="main" aria-pressed="true">精簡</button><button data-n="all" aria-pressed="false">全部</button><button data-n="off" aria-pressed="false">隱藏</button></div></div>
-<div data-pop="view"><h2>切換視角</h2><div class="row two"><button data-v="sw">鳥瞰</button><button data-v="top">正上方</button><button data-v="gate">大門側</button><button data-v="se">東南側</button><button id="left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a8 8 0 1 1-1 5"/><path d="M4.500 4v5.500H10"/></svg>左轉</button><button id="right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9a8 8 0 1 0 1 5"/><path d="M19.500 4v5.500H14"/></svg>右轉</button></div></div>
+<div data-pop="view"><h2>切換視角</h2><div class="row two"><button data-v="gate">大門側</button><button data-v="sw">西南側</button><button data-v="se">東南側</button><button data-v="top">正上方</button><button id="left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a8 8 0 1 1-1 5"/><path d="M4.500 4v5.500H10"/></svg>左轉</button><button id="right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9a8 8 0 1 0 1 5"/><path d="M19.500 4v5.500H14"/></svg>右轉</button></div></div>
 <div data-pop="cat"><h2>依用途標示</h2><div id="cats"></div><label for="high">建物高度 <span id="hv">1.0 倍</span></label><input id="high" type="range" min="0.5" max="3" step="0.1" value="1"></div>
 <div data-pop="help"><h1>新光合成纖維 中壢廠<br>3D 鳥瞰圖</h1><p id="tip">拖曳旋轉，滾輪縮放，右鍵拖曳平移。點名稱或建物可拉近。</p><p>示意圖，未依比例。高度為估計，樹木、車輛、窗戶與屋頂形式、設備為裝飾。</p></div>
 </section>
@@ -1438,7 +1438,7 @@ for(const[k,[n,c]]of Object.entries(CAT)){const b=document.createElement('button
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{spin(false);preset(b.dataset.v);pop(open)});
 const spin=v=>{ctl.autoRotate=v;$('spin').setAttribute('aria-pressed',String(v))};
 $('spin').onclick=()=>spin(!ctl.autoRotate);
-$('left').onclick=()=>turn(-30);$('right').onclick=()=>turn(30);document.querySelector('[data-m="3d"]').addEventListener('click',()=>{if(open)pop(open);spin(false);pick(-1);preset('sw',600)}); // 按「3D 模型」回到置中的鳥瞰視角
+$('left').onclick=()=>turn(-30);$('right').onclick=()=>turn(30);document.querySelector('[data-m="3d"]').addEventListener('click',()=>{if(open)pop(open);spin(false);pick(-1);preset('gate',600)}); // 按「3D 模型」回到起始畫面（大門側看全廠）
 $('zin').onclick=()=>zoom(.75);$('zout').onclick=()=>zoom(1.33);
 // 名稱：main 精簡（只顯示放得進屋頂的名稱，拉近後陸續出現）、all 全部、off 隱藏
 const setCat=k=>{cat=k;document.querySelector('[data-p=cat]').classList.toggle('dot',!!k);[...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===k)));paint()};
@@ -1518,7 +1518,7 @@ function size(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return; f
 const ro=new ResizeObserver(size);ro.observe(view);
 
 if(matchMedia('(pointer:coarse)').matches)$('tip').textContent='單指旋轉，雙指縮放與平移。點名稱或建物可拉近。';
-size();{const[a,e,d]=VIEW.sw,P=pose(a,e,d*wide(),new THREE.Vector3());camera.position.setFromSpherical(P.o);ctl.update()}
+size();{const[a,e,d]=VIEW.gate,P=pose(a,e,d*wide(),new THREE.Vector3());camera.position.setFromSpherical(P.o);ctl.update()}
 renderer.shadowMap.needsUpdate=true;paint();
 document.fonts&&document.fonts.ready.then(()=>{fitUI();labs.forEach(l=>l.w=l.hh=0);dirty=true});
 function frame(now){requestAnimationFrame(frame);if(document.body.dataset.mode!=='3d')return;
